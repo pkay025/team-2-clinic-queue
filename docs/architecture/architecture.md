@@ -6,8 +6,6 @@
 | **Team** | Group 2 |
 | **Project** | P5, District Clinic Appointment & Queue System |
 | **Milestone** | M2 — Architecture |
-| **Version** | 0.1 — draft for team review |
-| **Date** | 1 December 2026 |
 
 Companion documents: `docs/SRS.md` (requirements, NFRs and decisions D-01 to D-09) and `docs/adr/` (architecture decision records ADR-001 to ADR-003).
 
