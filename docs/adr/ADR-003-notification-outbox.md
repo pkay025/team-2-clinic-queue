@@ -2,9 +2,6 @@
 
 | | |
 | --- | --- |
-| **Status** | Proposed |
-| **Date** | 1 December 2026 |
-| **Deciders** | Group 2 |
 | **Milestone** | M2 |
 | **Related** | NFR-03, NFR-06, D-06, US-04, US-05 |
 

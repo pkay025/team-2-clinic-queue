@@ -2,9 +2,6 @@
 
 | | |
 | --- | --- |
-| **Status** | Proposed |
-| **Date** | 1 December 2026 |
-| **Deciders** | Group 2 |
 | **Milestone** | M2 |
 | **Related** | ADR-001, ADR-003, NFR-04, NFR-05, NFR-08, NFR-09, C-03, C-05 |
 

@@ -2,9 +2,6 @@
 
 | | |
 | --- | --- |
-| **Status** | Proposed |
-| **Date** | 1 December 2026 |
-| **Deciders** | Group 2 |
 | **Milestone** | M2 |
 | **Related** | NFR-05, constraint C-02 (Act 843), constraint C-07, US-01, US-02, US-06 |
 

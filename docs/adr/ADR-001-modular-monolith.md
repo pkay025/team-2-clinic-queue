@@ -2,7 +2,6 @@
 
 | | |
 | --- | --- |
-| **Deciders** | Group 2 |
 | **Milestone** | M2 |
 
 ## Context
