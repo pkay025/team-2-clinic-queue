@@ -22,10 +22,6 @@ What we changed or verified:
     only the message shown. She added the US-03 reschedule and
     US-08 queue-ordering scenarios, and identified nine rules
     the criteria left undefined.
-  - Nunoo corrected the manager/administrator role split after
-    finding the stakeholder table and the designs disagreed.
   
-
-
 
 We confirm we understand and can explain all submitted work.
