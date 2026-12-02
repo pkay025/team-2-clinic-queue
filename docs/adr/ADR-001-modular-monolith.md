@@ -1,9 +1,5 @@
 # ADR-001: Build a modular monolith, not microservices
 
-| | |
-| --- | --- |
-| **Milestone** | M2 |
-
 ## Context
 
 The SRS identifies five bounded contexts: Appointments, Queue, Notifications, Identity and Access, and Reporting. A bounded context is a modelling boundary, not a deployment boundary, so the contexts do not by themselves tell us how many deployable units to build.
