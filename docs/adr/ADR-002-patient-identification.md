@@ -1,10 +1,5 @@
 # ADR-002: Identify patients by booking reference and phone number, not an account
 
-| | |
-| --- | --- |
-| **Milestone** | M2 |
-| **Related** | NFR-05, constraint C-02 (Act 843), constraint C-07, US-01, US-02, US-06 |
-
 ## Context
 
 Patients need to reach two things: their own booking, and their own queue position. Staff sign in with named accounts whose role governs what they can do (D-05). The question is what patients do.
