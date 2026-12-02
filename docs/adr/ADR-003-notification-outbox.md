@@ -1,10 +1,5 @@
 # ADR-003: Dispatch notifications through a transactional outbox and a separate worker
 
-| | |
-| --- | --- |
-| **Milestone** | M2 |
-| **Related** | NFR-03, NFR-06, D-06, US-04, US-05 |
-
 ## Context
 
 NFR-06 states that when the SMS gateway is unavailable, **100% of queue operations must still succeed**, and undelivered messages must be retried at least three times within ten minutes. NFR-03 separately requires 95% of queue-position messages to reach the gateway within 30 seconds of the queue change.
