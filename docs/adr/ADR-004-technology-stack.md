@@ -1,10 +1,5 @@
 # ADR-004: Python with Django and PostgreSQL
 
-| | |
-| --- | --- |
-| **Milestone** | M2 |
-| **Related** | ADR-001, ADR-003, NFR-04, NFR-05, NFR-08, NFR-09, C-03, C-05 |
-
 ## Context
 
 ADR-001 settled the shape: one application container, one background worker, one relational database. This record settles what they are built with. Nothing can be written until it is decided, and five weeks of build time remain.
