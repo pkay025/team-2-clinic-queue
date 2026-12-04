@@ -1,16 +1,5 @@
 # Architecture: District Clinic Appointment & Queue System (M2)
 
-| | |
-| --- | --- |
-| **Course** | DCIT 415 Advanced Software Engineering |
-| **Team** | Group 2 |
-| **Project** | P5, District Clinic Appointment & Queue System |
-| **Milestone** | M2 — Architecture |
-
-Companion documents: `docs/SRS.md` (requirements, NFRs and decisions D-01 to D-09) and `docs/adr/` (architecture decision records ADR-001 to ADR-003).
-
----
-
 ## 1. Architectural overview
 
 The system is a **modular monolith**: one deployable application whose internal modules map one-to-one onto the five bounded contexts identified in the SRS, plus a separate background worker for outbound notifications. The reasoning is in ADR-001.
@@ -259,27 +248,4 @@ A ≈ 99.85%
 
 Downtime = 0.00150 × 242 h = 0.363 h ≈ 22 minutes per month
 ```
-
-Duplicating the application container cuts expected downtime from about 36 to about 22 minutes per month.
-
-### 6.4 What this means for the project
-
-| Finding | Consequence |
-| --- | --- |
-| The single-instance path already meets 99.5% | Redundancy is not required to pass NFR-01 |
-| The database is the single point of failure not addressed above | Duplicating the app does not help if the database is down. Daily backups and a documented restore are the M5 answer, not replication |
-| Figures are assumptions, not measurements | They are component availabilities taken as planning values. NFR-01 is verified by actual `/health` monitoring on staging, not by this calculation |
-
-The honest reading: this estimate tells us the *shape* of the risk, not the real number. The database is where the remaining risk sits, and the realistic mitigation for a student project is backup and restore rather than a replica.
-
 ---
-
-## 7. Open items for the team
-
-| # | Item | Owner |
-| --- | --- | --- |
-| 1 | Confirm the component availabilities in 6.1, which are planning assumptions | DevOps Lead |
-| 2 | Agree whether the application container is duplicated in staging, or only documented as an option | DevOps Lead |
-| 3 | Scaffold the five Django apps and the worker command, so the Level 3 structure exists before features are written into it | Architect |
-
-The stack and database questions are closed by ADR-004.
