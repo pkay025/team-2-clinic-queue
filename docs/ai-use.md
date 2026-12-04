@@ -23,5 +23,15 @@ What we changed or verified:
     US-08 queue-ordering scenarios, and identified nine rules
     the criteria left undefined.
   
+## M2 — Architecture (Week 6)
+
+Tools used: Claude (Anthropic)
+
+What we used it for:
+  - Drafting the C4 Level 1, 2 and 3 views
+  - Drafting ADR-001 to ADR-004
+  - Drafting the five quality-attribute scenarios
+  - Drafting the availability estimate and its calculation
+
 
 We confirm we understand and can explain all submitted work.
