@@ -84,7 +84,7 @@ docker-compose.yml
 | --- | --- | --- |
 | M1 Requirements | Week 4 | Completed |
 | M2 Architecture | Week 6 | Completed |
-| M3 Code quality | Week 7 | Not started |
+| M3 Code quality | Week 7 | In Progress |
 | M4 Containerised prototype | Week 8 | Not started |
 | M5 CI/CD | Week 9 | Not started |
 | M6 Testing | Week 10 | Not started |
