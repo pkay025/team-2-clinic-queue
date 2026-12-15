@@ -1,7 +1,5 @@
 # Coding Standards
 
-DCIT 415 · Group 2 · P5 District Clinic Appointment & Queue System · M3
-
 These standards are enforced by tooling wherever possible. A rule nobody checks is a rule nobody follows, so anything here that `ruff` can decide is configured in `src/pyproject.toml` rather than left to memory.
 
 ## 1. Language and style
@@ -97,7 +95,7 @@ Any value that was decided rather than invented lives in `config/settings.py` un
 - No direct pushes to `main`. Work on a branch, open a pull request.
 - Every pull request needs at least one review before merge.
 - Commit messages: a short imperative summary line, then why if it is not obvious.
-- AI assistance is disclosed, in `docs/ai-use.md` per milestone and with a `Co-Authored-By` trailer where a commit was substantially AI-drafted.
+- AI assistance is disclosed, in `docs/ai-use.md` per milestone.
 
 ## 8. Security
 
