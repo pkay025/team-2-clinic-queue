@@ -1,4 +1,4 @@
-# Requirements: District Clinic Appointment & Queue System (M1)
+# Requirements
 
 ## 1. Stakeholders
 
