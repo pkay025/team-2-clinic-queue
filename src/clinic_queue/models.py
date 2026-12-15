@@ -70,6 +70,10 @@ class QueueEntry(models.Model):
         ordering = ["sort_key"]
         indexes = [models.Index(fields=["queue_date", "department", "status"])]
 
+    def __str__(self):
+        label = self.appointment.reference if self.appointment_id else "Walk-in"
+        return f"{self.patient_name} ({label}) — {self.get_status_display()}"
+
     @property
     def is_walk_in(self) -> bool:
         return self.appointment_id is None
@@ -78,7 +82,3 @@ class QueueEntry(models.Model):
     def minutes_waited(self) -> int:
         end = self.called_at or timezone.now()
         return int((end - self.checked_in_at).total_seconds() // 60)
-
-    def __str__(self):
-        label = self.appointment.reference if self.appointment_id else "Walk-in"
-        return f"{self.patient_name} ({label}) — {self.get_status_display()}"

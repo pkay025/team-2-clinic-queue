@@ -82,3 +82,10 @@ class AppointmentChange(models.Model):
     previous_scheduled_for = models.DateTimeField()
     new_scheduled_for = models.DateTimeField()
     changed_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return (
+            f"{self.appointment.reference}: "
+            f"{self.previous_scheduled_for:%d %b %H:%M} to "
+            f"{self.new_scheduled_for:%d %b %H:%M}"
+        )
