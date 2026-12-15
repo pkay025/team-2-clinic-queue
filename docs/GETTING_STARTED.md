@@ -1,7 +1,5 @@
 # Getting started
 
-For anyone on the team running the project for the first time. Copy and paste the commands; nothing here assumes you have done this before.
-
 If something fails, paste the error in the group rather than stopping. Most first-run problems are one missing step.
 
 ---
@@ -16,7 +14,7 @@ python --version
 
 If that says "command not found" or shows 3.11 or lower, install from [python.org/downloads](https://www.python.org/downloads/). On Windows, tick **"Add Python to PATH"** on the first screen of the installer — the most common setup problem is skipping that box.
 
-Windows users: use **Git Bash** for everything below, not Command Prompt.
+Windows users: use **Git Bash** for everything below, not **Command Prompt**.
 
 ## 2. Get the code
 
