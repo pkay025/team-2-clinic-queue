@@ -1,0 +1,52 @@
+# Three containers, matching the C4 Level 2 view:
+# the application, the notification worker (ADR-003) and PostgreSQL.
+#
+# The worker runs the same image as the app with a different command. It
+# is a separate container because it has a different lifecycle, not a
+# different domain.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-clinic}
+      POSTGRES_USER: ${POSTGRES_USER:-clinic}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-clinic}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-clinic}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    command: >
+      sh -c "python manage.py migrate &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+    environment:
+      POSTGRES_HOST: db
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-not-for-staging}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: python manage.py dispatch_notifications
+    environment:
+      POSTGRES_HOST: db
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-not-for-staging}
+      # Set SMS_GATEWAY_DOWN=1 to demonstrate NFR-06: the queue keeps
+      # working and messages pile up awaiting retry.
+      SMS_GATEWAY_DOWN: ${SMS_GATEWAY_DOWN:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
