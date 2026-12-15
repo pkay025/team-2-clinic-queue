@@ -1,8 +1,5 @@
 # Technical Debt Register
 
-DCIT 415 · Group 2 · P5 District Clinic Appointment & Queue System
-Last reviewed: 10 December 2026 (M3)
-
 Debt is anything we chose to defer that will cost more later. Each item records what it is, why we took it on, what it costs, and what would clear it. An item with no plan is not debt, it is a defect.
 
 **Impact** is what happens if it is never paid. **Effort** is a rough size, not an estimate.
