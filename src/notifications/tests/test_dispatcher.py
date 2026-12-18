@@ -86,10 +86,10 @@ def test_failed_send_is_recorded_and_left_pending():
     dispatcher.dispatch(message)
 
     message.refresh_from_db()
-    # TODO (Ferly): assert the message is still PENDING, that attempts is 1,
-    # and that one DeliveryAttempt exists with succeeded=False.
-    # Follow the shape of the worked example above.
-    raise NotImplementedError("fill this in")
+    assert message.status == OutboxStatus.PENDING
+    assert message.attempts == 1
+    assert message.delivery_attempts.count() == 1
+    assert message.delivery_attempts.first().succeeded is False
 
 
 def test_message_fails_permanently_after_three_attempts():
@@ -107,8 +107,8 @@ def test_message_fails_permanently_after_three_attempts():
         dispatcher.dispatch(message)
 
     message.refresh_from_db()
-    # TODO (Ferly): assert status is FAILED and attempts == 3.
-    raise NotImplementedError("fill this in")
+    assert message.status == OutboxStatus.FAILED
+    assert message.attempts == 3
 
 
 def test_retry_spacing_fits_every_attempt_inside_the_window():
@@ -124,10 +124,8 @@ def test_retry_spacing_fits_every_attempt_inside_the_window():
     """
     window = timedelta(minutes=settings.NOTIFICATION_RETRY_WINDOW_MINUTES)
 
-    # TODO (Ferly): assert that retry_spacing() multiplied by
-    # settings.NOTIFICATION_MAX_ATTEMPTS is no longer than `window`,
-    # and that retry_spacing() is longer than zero.
-    raise NotImplementedError("fill this in")
+    assert retry_spacing() * settings.NOTIFICATION_MAX_ATTEMPTS <= window
+    assert retry_spacing() > timedelta(0)
 
 
 def test_a_failed_message_is_scheduled_for_later():
@@ -139,8 +137,7 @@ def test_a_failed_message_is_scheduled_for_later():
     dispatcher.dispatch(message)
 
     message.refresh_from_db()
-    # TODO (Ferly): assert message.next_attempt_at is after `before`.
-    raise NotImplementedError("fill this in")
+    assert message.next_attempt_at > before
 
 
 # --- the batch -------------------------------------------------------------
@@ -156,6 +153,6 @@ def test_run_batch_only_takes_messages_that_are_due():
 
     due.refresh_from_db()
     not_due.refresh_from_db()
-    # TODO (Ferly): assert the due message is SENT and the other is still
-    # PENDING with 0 attempts.
-    raise NotImplementedError("fill this in")
+    assert due.status == OutboxStatus.SENT
+    assert not_due.status == OutboxStatus.PENDING
+    assert not_due.attempts == 0
