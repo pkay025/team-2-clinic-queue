@@ -1,3 +1,14 @@
+# Continuous integration.
+#
+# M3 scope: lint and format checks only. The repository now has a linter
+# (docs/CODING_STANDARDS.md), and a linter nobody runs is decoration — this
+# makes it fail the build instead.
+#
+# M5 extends this file with the rest of the pipeline: tests, the NFR-09
+# coverage gate at 70% branch coverage, a dependency audit, and the
+# container image build. Leave those out for now; M3 is about the
+# standards being enforced, not about deployment.
+
 name: CI
 
 on:
@@ -6,8 +17,33 @@ on:
   pull_request:
 
 jobs:
-  placeholder:
+  lint:
+    name: Lint and format
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
-      - run: echo "Real CI pipeline (lint, tests, coverage, image build) comes in M5"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        working-directory: src
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        working-directory: src
+        run: ruff check .
+
+      - name: Check formatting
+        working-directory: src
+        run: ruff format --check .
+
+      - name: Django system checks
+        working-directory: src
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings_test
+        run: python manage.py check
